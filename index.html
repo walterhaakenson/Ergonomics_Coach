@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuickCheck - Ergonomics Analyzer</title>
+    <title>QuickCheck - Social Ergonomics Platform</title>
     <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
     <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
@@ -15,10 +15,47 @@
     <script type="text/babel">
         const { useState, useRef, useEffect } = React;
 
+        // Icons
         const Camera = ({ className }) => (
             <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+        );
+
+        const Users = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+        );
+
+        const Bell = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+        );
+
+        const Trophy = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+        );
+
+        const Star = ({ className, filled = false }) => (
+            <svg className={className} fill={filled ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+        );
+
+        const Plus = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            </svg>
+        );
+
+        const UserPlus = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
             </svg>
         );
 
@@ -60,23 +97,86 @@
             </svg>
         );
 
+        const X = ({ className }) => (
+            <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        );
+
         const QuickCheck = () => {
+            const [currentView, setCurrentView] = useState('home'); // 'home', 'camera', 'social'
             const [isAnalyzing, setIsAnalyzing] = useState(false);
             const [cameraActive, setCameraActive] = useState(false);
             const [analysis, setAnalysis] = useState(null);
             const [showInfo, setShowInfo] = useState(false);
+            const [captureMode, setCaptureMode] = useState('self'); // 'self' or 'coworker'
+            const [notifications, setNotifications] = useState([
+                { id: 1, type: 'posture-check', user: 'Sarah M.', time: '2 min ago', read: false },
+                { id: 2, type: 'badge-earned', badge: 'Posture Pro', time: '1 hour ago', read: false }
+            ]);
+            const [showNotifications, setShowNotifications] = useState(false);
+            const [userProfile, setUserProfile] = useState({
+                name: 'Alex Johnson',
+                score: 850,
+                badges: ['Posture Pro', 'Week Warrior', 'Team Player'],
+                streak: 7,
+                groups: ['Engineering Team', 'Remote Workers']
+            });
+            const [groups, setGroups] = useState([
+                { 
+                    id: 1, 
+                    name: 'Engineering Team', 
+                    members: 12, 
+                    avgScore: 78,
+                    recentChecks: 45,
+                    topPosture: 'Sarah M. (95)'
+                },
+                { 
+                    id: 2, 
+                    name: 'Remote Workers', 
+                    members: 8, 
+                    avgScore: 72,
+                    recentChecks: 28,
+                    topPosture: 'Mike T. (92)'
+                }
+            ]);
+            const [showCreateGroup, setShowCreateGroup] = useState(false);
+            const [showJoinGroup, setShowJoinGroup] = useState(false);
+            const [selectedMember, setSelectedMember] = useState(null);
+            
             const videoRef = useRef(null);
             const streamRef = useRef(null);
 
-            const startCamera = async () => {
+            // Simulate random posture check notifications
+            useEffect(() => {
+                const interval = setInterval(() => {
+                    if (Math.random() > 0.7) {
+                        const teammates = ['Sarah M.', 'Mike T.', 'Jessica L.', 'David K.', 'Emily R.'];
+                        const randomTeammate = teammates[Math.floor(Math.random() * teammates.length)];
+                        setNotifications(prev => [{
+                            id: Date.now(),
+                            type: 'posture-check',
+                            user: randomTeammate,
+                            time: 'Just now',
+                            read: false
+                        }, ...prev]);
+                    }
+                }, 30000); // Every 30 seconds
+
+                return () => clearInterval(interval);
+            }, []);
+
+            const startCamera = async (mode = 'self') => {
+                setCaptureMode(mode);
                 try {
                     const stream = await navigator.mediaDevices.getUserMedia({ 
-                        video: { facingMode: 'user', width: 640, height: 480 } 
+                        video: { facingMode: mode === 'coworker' ? 'environment' : 'user', width: 640, height: 480 } 
                     });
                     if (videoRef.current) {
                         videoRef.current.srcObject = stream;
                         streamRef.current = stream;
                         setCameraActive(true);
+                        setCurrentView('camera');
                     }
                 } catch (err) {
                     alert('Camera access denied. Please allow camera permissions to use QuickCheck.');
@@ -154,11 +254,16 @@
                     const shuffledRecs = [...possibleRecommendations].sort(() => 0.5 - Math.random());
                     const selectedRecs = shuffledRecs.slice(0, recCount);
 
+                    const finalScore = Math.max(score, 45);
+                    const earnedStars = finalScore >= 80 ? 3 : finalScore >= 65 ? 2 : 1;
+
                     setAnalysis({
-                        score: Math.max(score, 45),
+                        score: finalScore,
                         issues: selectedIssues,
                         recommendations: selectedRecs,
-                        timestamp: new Date().toLocaleTimeString()
+                        timestamp: new Date().toLocaleTimeString(),
+                        stars: earnedStars,
+                        capturedBy: captureMode === 'coworker' ? 'Teammate' : 'Self'
                     });
                     
                     setIsAnalyzing(false);
@@ -172,9 +277,9 @@
             };
 
             const getScoreLabel = (score) => {
-                if (score >= 80) return 'Good';
-                if (score >= 60) return 'Needs Improvement';
-                return 'Poor Setup';
+                if (score >= 80) return 'Excellent';
+                if (score >= 60) return 'Good';
+                return 'Needs Work';
             };
 
             const getSeverityColor = (severity) => {
@@ -183,26 +288,476 @@
                 return 'bg-blue-100 text-blue-800 border-blue-300';
             };
 
+            const unreadCount = notifications.filter(n => !n.read).length;
+
+            // Home View
+            if (currentView === 'home') {
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+                        {/* Header */}
+                        <div className="bg-white shadow-sm border-b border-gray-200">
+                            <div className="max-w-7xl mx-auto px-4 py-4">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-lg">
+                                            <Camera className="w-6 h-6 text-white" />
+                                        </div>
+                                        <div>
+                                            <h1 className="text-2xl font-bold text-gray-900">QuickCheck</h1>
+                                            <p className="text-sm text-gray-600">Social Ergonomics Platform</p>
+                                        </div>
+                                    </div>
+                                    <div className="flex items-center gap-4">
+                                        <button
+                                            onClick={() => setShowNotifications(!showNotifications)}
+                                            className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                                        >
+                                            <Bell className="w-6 h-6 text-gray-600" />
+                                            {unreadCount > 0 && (
+                                                <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-semibold">
+                                                    {unreadCount}
+                                                </span>
+                                            )}
+                                        </button>
+                                        <button
+                                            onClick={() => setCurrentView('social')}
+                                            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                                        >
+                                            <Users className="w-6 h-6 text-gray-600" />
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Notifications Dropdown */}
+                        {showNotifications && (
+                            <div className="absolute right-4 top-20 w-80 bg-white rounded-xl shadow-2xl border border-gray-200 z-50">
+                                <div className="p-4 border-b border-gray-200">
+                                    <h3 className="font-semibold text-gray-900">Notifications</h3>
+                                </div>
+                                <div className="max-h-96 overflow-y-auto">
+                                    {notifications.map(notif => (
+                                        <div key={notif.id} className={`p-4 border-b border-gray-100 hover:bg-gray-50 ${!notif.read ? 'bg-blue-50' : ''}`}>
+                                            {notif.type === 'posture-check' ? (
+                                                <div className="flex items-start gap-3">
+                                                    <Camera className="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" />
+                                                    <div className="flex-1">
+                                                        <p className="text-sm text-gray-900">
+                                                            <span className="font-semibold">{notif.user}</span> needs a posture check!
+                                                        </p>
+                                                        <p className="text-xs text-gray-500 mt-1">{notif.time}</p>
+                                                        <button 
+                                                            onClick={() => startCamera('coworker')}
+                                                            className="mt-2 text-xs bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700"
+                                                        >
+                                                            Capture Now
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ) : (
+                                                <div className="flex items-start gap-3">
+                                                    <Trophy className="w-5 h-5 text-yellow-600 flex-shrink-0 mt-1" />
+                                                    <div className="flex-1">
+                                                        <p className="text-sm text-gray-900">
+                                                            You earned the <span className="font-semibold">{notif.badge}</span> badge!
+                                                        </p>
+                                                        <p className="text-xs text-gray-500 mt-1">{notif.time}</p>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="max-w-7xl mx-auto px-4 py-8">
+                            {/* Hero Section */}
+                            <div className="text-center mb-8">
+                                <h2 className="text-4xl font-bold text-gray-900 mb-4">
+                                    Your personal posture coach — anywhere, anytime
+                                </h2>
+                                <p className="text-xl text-gray-600 mb-6">
+                                    Check your posture, help teammates, and earn rewards
+                                </p>
+                            </div>
+
+                            {/* Profile Card */}
+                            <div className="bg-white rounded-xl shadow-lg p-6 mb-8">
+                                <div className="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-gray-900">{userProfile.name}</h3>
+                                        <p className="text-gray-600">Posture Score: <span className="font-semibold text-blue-600">{userProfile.score}</span></p>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="flex items-center gap-1 mb-2">
+                                            <span className="text-2xl font-bold text-orange-600">{userProfile.streak}</span>
+                                            <span className="text-sm text-gray-600">day streak 🔥</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex gap-2 mb-4">
+                                    {userProfile.badges.map((badge, idx) => (
+                                        <span key={idx} className="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1">
+                                            <Trophy className="w-4 h-4" />
+                                            {badge}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-200">
+                                    <div>
+                                        <p className="text-sm text-gray-600">Your Groups</p>
+                                        <p className="font-semibold text-gray-900">{userProfile.groups.length} active</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-600">This Week</p>
+                                        <p className="font-semibold text-gray-900">12 checks completed</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Action Cards */}
+                            <div className="grid md:grid-cols-2 gap-6 mb-8">
+                                <button
+                                    onClick={() => startCamera('self')}
+                                    className="bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-xl p-8 text-left transition-all shadow-lg hover:shadow-xl"
+                                >
+                                    <Camera className="w-12 h-12 mb-4" />
+                                    <h3 className="text-2xl font-bold mb-2">Check My Posture</h3>
+                                    <p className="text-blue-100">Take a self-assessment and improve your score</p>
+                                </button>
+
+                                <button
+                                    onClick={() => startCamera('coworker')}
+                                    className="bg-gradient-to-br from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-xl p-8 text-left transition-all shadow-lg hover:shadow-xl"
+                                >
+                                    <Users className="w-12 h-12 mb-4" />
+                                    <h3 className="text-2xl font-bold mb-2">Capture Teammate</h3>
+                                    <p className="text-purple-100">Snap a coworker's natural posture for accountability</p>
+                                    <span className="inline-block mt-3 bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                                        📸 Surprise checks work best!
+                                    </span>
+                                </button>
+                            </div>
+
+                            {/* Info Box */}
+                            <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 border-2 border-blue-200">
+                                <div className="flex items-start gap-3">
+                                    <Info className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-gray-900 mb-2">Why capture teammates?</h4>
+                                        <p className="text-sm text-gray-700 mb-2">
+                                            When we know we're being assessed, we naturally adjust our posture. Surprise captures 
+                                            from teammates reveal authentic working positions, leading to more accurate feedback and 
+                                            real improvement.
+                                        </p>
+                                        <p className="text-sm text-gray-700">
+                                            <strong>Hold each other accountable</strong> — earn stars together and build a healthier workplace!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            // Social View
+            if (currentView === 'social') {
+                return (
+                    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+                        {/* Header */}
+                        <div className="bg-white shadow-sm border-b border-gray-200">
+                            <div className="max-w-7xl mx-auto px-4 py-4">
+                                <div className="flex items-center justify-between">
+                                    <button
+                                        onClick={() => setCurrentView('home')}
+                                        className="text-blue-600 hover:text-blue-700 font-medium"
+                                    >
+                                        ← Back
+                                    </button>
+                                    <h2 className="text-xl font-bold text-gray-900">My Groups</h2>
+                                    <div className="w-16"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="max-w-7xl mx-auto px-4 py-8">
+                            {/* Action Buttons */}
+                            <div className="flex gap-4 mb-8">
+                                <button
+                                    onClick={() => setShowCreateGroup(true)}
+                                    className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg flex items-center justify-center gap-2"
+                                >
+                                    <Plus className="w-5 h-5" />
+                                    Create New Group
+                                </button>
+                                <button
+                                    onClick={() => setShowJoinGroup(true)}
+                                    className="flex-1 bg-white text-gray-900 px-6 py-4 rounded-xl font-semibold hover:bg-gray-50 transition-all shadow-lg border-2 border-gray-200 flex items-center justify-center gap-2"
+                                >
+                                    <UserPlus className="w-5 h-5" />
+                                    Join Group
+                                </button>
+                            </div>
+
+                            {/* Groups List */}
+                            <div className="space-y-6">
+                                {groups.map(group => (
+                                    <div key={group.id} className="bg-white rounded-xl shadow-lg p-6">
+                                        <div className="flex items-start justify-between mb-4">
+                                            <div>
+                                                <h3 className="text-xl font-bold text-gray-900">{group.name}</h3>
+                                                <p className="text-gray-600">{group.members} members</p>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-2xl font-bold text-blue-600">{group.avgScore}</div>
+                                                <p className="text-sm text-gray-600">Avg Score</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-3 gap-4 mb-4 pt-4 border-t border-gray-200">
+                                            <div>
+                                                <p className="text-sm text-gray-600">Recent Checks</p>
+                                                <p className="font-semibold text-gray-900">{group.recentChecks}</p>
+                                            </div>
+                                            <div>
+                                                <p className="text-sm text-gray-600">Top Posture</p>
+                                                <p className="font-semibold text-gray-900">{group.topPosture}</p>
+                                            </div>
+                                            <div>
+                                                <p className="text-sm text-gray-600">Activity</p>
+                                                <p className="font-semibold text-green-600">Very Active</p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex gap-3">
+                                            <button
+                                                onClick={() => setSelectedMember(group.name)}
+                                                className="flex-1 bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                                            >
+                                                View Members
+                                            </button>
+                                            <button
+                                                onClick={() => startCamera('coworker')}
+                                                className="flex-1 bg-purple-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-purple-700 transition-colors flex items-center justify-center gap-2"
+                                            >
+                                                <Camera className="w-4 h-4" />
+                                                Capture Member
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Leaderboard */}
+                            <div className="mt-8 bg-white rounded-xl shadow-lg p-6">
+                                <div className="flex items-center gap-2 mb-4">
+                                    <Trophy className="w-6 h-6 text-yellow-600" />
+                                    <h3 className="text-xl font-bold text-gray-900">This Week's Top Performers</h3>
+                                </div>
+                                <div className="space-y-3">
+                                    {[
+                                        { name: 'Sarah M.', score: 95, checks: 8, stars: 24 },
+                                        { name: 'Mike T.', score: 92, checks: 7, stars: 21 },
+                                        { name: 'Alex Johnson', score: 89, checks: 6, stars: 18 },
+                                        { name: 'Emily R.', score: 87, checks: 6, stars: 18 },
+                                        { name: 'David K.', score: 85, checks: 5, stars: 15 }
+                                    ].map((person, idx) => (
+                                        <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                            <div className="flex items-center gap-3">
+                                                <span className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
+                                                    idx === 0 ? 'bg-yellow-400 text-white' :
+                                                    idx === 1 ? 'bg-gray-400 text-white' :
+                                                    idx === 2 ? 'bg-orange-400 text-white' :
+                                                    'bg-gray-200 text-gray-700'
+                                                }`}>
+                                                    {idx + 1}
+                                                </span>
+                                                <div>
+                                                    <p className="font-semibold text-gray-900">{person.name}</p>
+                                                    <p className="text-sm text-gray-600">{person.checks} checks this week</p>
+                                                </div>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="flex items-center gap-1 text-yellow-600 mb-1">
+                                                    {[...Array(3)].map((_, i) => (
+                                                        <Star key={i} className="w-4 h-4" filled={true} />
+                                                    ))}
+                                                    <span className="ml-1 font-semibold">{person.stars}</span>
+                                                </div>
+                                                <p className="text-sm font-semibold text-green-600">Score: {person.score}</p>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Create Group Modal */}
+                        {showCreateGroup && (
+                            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                                <div className="bg-white rounded-xl p-6 max-w-md w-full">
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h3 className="text-xl font-bold text-gray-900">Create New Group</h3>
+                                        <button onClick={() => setShowCreateGroup(false)} className="text-gray-500 hover:text-gray-700">
+                                            <X className="w-6 h-6" />
+                                        </button>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        placeholder="Group Name"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+                                    <textarea
+                                        placeholder="Description (optional)"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500 h-24"
+                                    />
+                                    <div className="flex gap-3">
+                                        <button
+                                            onClick={() => setShowCreateGroup(false)}
+                                            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                alert('Group created! Share the invite code with your team.');
+                                                setShowCreateGroup(false);
+                                            }}
+                                            className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-blue-700"
+                                        >
+                                            Create Group
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Join Group Modal */}
+                        {showJoinGroup && (
+                            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                                <div className="bg-white rounded-xl p-6 max-w-md w-full">
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h3 className="text-xl font-bold text-gray-900">Join a Group</h3>
+                                        <button onClick={() => setShowJoinGroup(false)} className="text-gray-500 hover:text-gray-700">
+                                            <X className="w-6 h-6" />
+                                        </button>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        placeholder="Enter Group Code or Link"
+                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    />
+                                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                                        <p className="text-sm text-blue-900">
+                                            <strong>Tip:</strong> Ask your team leader for the group invite code or link.
+                                        </p>
+                                    </div>
+                                    <div className="flex gap-3">
+                                        <button
+                                            onClick={() => setShowJoinGroup(false)}
+                                            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg font-medium hover:bg-gray-50"
+                                        >
+                                            Cancel
+                                        </button>
+                                        <button
+                                            onClick={() => {
+                                                alert('Joined group successfully!');
+                                                setShowJoinGroup(false);
+                                            }}
+                                            className="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg font-medium hover:bg-blue-700"
+                                        >
+                                            Join Group
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* View Members Modal */}
+                        {selectedMember && (
+                            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                                <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+                                    <div className="flex items-center justify-between mb-4">
+                                        <h3 className="text-xl font-bold text-gray-900">{selectedMember} Members</h3>
+                                        <button onClick={() => setSelectedMember(null)} className="text-gray-500 hover:text-gray-700">
+                                            <X className="w-6 h-6" />
+                                        </button>
+                                    </div>
+                                    <div className="space-y-3">
+                                        {[
+                                            { name: 'Sarah M.', score: 95, lastCheck: '2 hours ago', status: 'online' },
+                                            { name: 'Mike T.', score: 92, lastCheck: '4 hours ago', status: 'online' },
+                                            { name: 'Alex Johnson', score: 89, lastCheck: '1 hour ago', status: 'online' },
+                                            { name: 'Emily R.', score: 87, lastCheck: '6 hours ago', status: 'away' },
+                                            { name: 'David K.', score: 85, lastCheck: '3 hours ago', status: 'online' }
+                                        ].map((member, idx) => (
+                                            <div key={idx} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="relative">
+                                                        <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                                                            {member.name.charAt(0)}
+                                                        </div>
+                                                        <span className={`absolute bottom-0 right-0 w-3 h-3 border-2 border-white rounded-full ${
+                                                            member.status === 'online' ? 'bg-green-500' : 'bg-gray-400'
+                                                        }`}></span>
+                                                    </div>
+                                                    <div>
+                                                        <p className="font-semibold text-gray-900">{member.name}</p>
+                                                        <p className="text-sm text-gray-600">Last check: {member.lastCheck}</p>
+                                                    </div>
+                                                </div>
+                                                <div className="text-right">
+                                                    <p className="text-lg font-bold text-blue-600">{member.score}</p>
+                                                    <button
+                                                        onClick={() => {
+                                                            setSelectedMember(null);
+                                                            startCamera('coworker');
+                                                        }}
+                                                        className="mt-1 text-xs bg-purple-600 text-white px-3 py-1 rounded-lg hover:bg-purple-700"
+                                                    >
+                                                        Capture
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                );
+            }
+
+            // Camera View
             return (
                 <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+                    {/* Header */}
                     <div className="bg-white shadow-sm border-b border-gray-200">
                         <div className="max-w-7xl mx-auto px-4 py-4">
                             <div className="flex items-center justify-between">
-                                <div className="flex items-center gap-3">
-                                    <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-lg">
-                                        <Camera className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <h1 className="text-2xl font-bold text-gray-900">QuickCheck</h1>
-                                        <p className="text-sm text-gray-600">Portable Ergonomics Analyzer</p>
-                                    </div>
-                                </div>
                                 <button
-                                    onClick={() => setShowInfo(!showInfo)}
-                                    className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                                    onClick={() => {
+                                        stopCamera();
+                                        setCurrentView('home');
+                                    }}
+                                    className="text-blue-600 hover:text-blue-700 font-medium"
                                 >
-                                    <Info className="w-5 h-5 text-gray-600" />
+                                    ← Back to Home
                                 </button>
+                                <div className="flex items-center gap-2">
+                                    <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-2 rounded-lg">
+                                        <Camera className="w-5 h-5 text-white" />
+                                    </div>
+                                    <h2 className="text-lg font-bold text-gray-900">
+                                        {captureMode === 'self' ? 'Self Check' : 'Teammate Capture'}
+                                    </h2>
+                                </div>
+                                <div className="w-24"></div>
                             </div>
                         </div>
                     </div>
@@ -210,41 +765,42 @@
                     {showInfo && (
                         <div className="bg-blue-50 border-b border-blue-200">
                             <div className="max-w-7xl mx-auto px-4 py-4">
-                                <h3 className="font-semibold text-blue-900 mb-2">How QuickCheck Works</h3>
-                                <ul className="text-sm text-blue-800 space-y-1">
-                                    <li>• Position yourself in front of your workstation</li>
-                                    <li>• Start the camera and sit in your normal working posture</li>
-                                    <li>• Click "Analyze" for instant ergonomic feedback</li>
-                                    <li>• Implement recommendations to improve your setup</li>
-                                </ul>
-                                <p className="text-xs text-blue-700 mt-2">Based on OSHA and ISO 9241 ergonomic standards</p>
+                                <h3 className="font-semibold text-blue-900 mb-2">
+                                    {captureMode === 'self' ? 'Self-Check Tips' : 'Teammate Capture Tips'}
+                                </h3>
+                                {captureMode === 'self' ? (
+                                    <ul className="text-sm text-blue-800 space-y-1">
+                                        <li>• Position yourself in front of your workstation</li>
+                                        <li>• Sit in your normal working posture</li>
+                                        <li>• Ensure full upper body is visible</li>
+                                        <li>• Click "Analyze" for instant feedback</li>
+                                    </ul>
+                                ) : (
+                                    <ul className="text-sm text-blue-800 space-y-1">
+                                        <li>• <strong>Capture naturally:</strong> Don't let them know you're taking the photo</li>
+                                        <li>• Frame their upper body and workstation</li>
+                                        <li>• Ensure good lighting for accurate analysis</li>
+                                        <li>• The surprise element reveals authentic posture!</li>
+                                    </ul>
+                                )}
                             </div>
                         </div>
                     )}
 
                     <div className="max-w-7xl mx-auto px-4 py-8">
-                        {!cameraActive && !analysis && (
-                            <div className="text-center mb-8">
-                                <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                                    Your personal posture coach — anywhere, anytime
-                                </h2>
-                                <p className="text-xl text-gray-600 mb-6">
-                                    Get instant ergonomic analysis and fixes in under 30 seconds
-                                </p>
-                                <button
-                                    onClick={startCamera}
-                                    className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl flex items-center gap-2 mx-auto"
-                                >
-                                    <Camera className="w-6 h-6" />
-                                    Start Analysis
-                                </button>
-                            </div>
-                        )}
-
                         <div className="grid lg:grid-cols-2 gap-6">
+                            {/* Camera Section */}
                             <div className="bg-white rounded-xl shadow-lg p-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-lg font-semibold text-gray-900">Live Camera</h3>
+                                    <div className="flex items-center gap-2">
+                                        <h3 className="text-lg font-semibold text-gray-900">Live Camera</h3>
+                                        <button
+                                            onClick={() => setShowInfo(!showInfo)}
+                                            className="p-1 hover:bg-gray-100 rounded transition-colors"
+                                        >
+                                            <Info className="w-4 h-4 text-gray-600" />
+                                        </button>
+                                    </div>
                                     {cameraActive && (
                                         <div className="flex gap-2">
                                             <button
@@ -260,7 +816,7 @@
                                                 ) : (
                                                     <>
                                                         <Play className="w-4 h-4" />
-                                                        Analyze Posture
+                                                        Analyze
                                                     </>
                                                 )}
                                             </button>
@@ -293,21 +849,20 @@
                                                     </div>
                                                 </div>
                                             )}
-                                            <div className="absolute bottom-4 left-4 right-4">
-                                                <div className="bg-black bg-opacity-60 rounded-lg p-3 text-white text-sm">
-                                                    <p className="font-semibold mb-1">Position Guide:</p>
-                                                    <p>• Sit at your workstation in normal posture</p>
-                                                    <p>• Ensure full upper body is visible</p>
-                                                    <p>• Include monitor/screen in frame if possible</p>
+                                            {captureMode === 'coworker' && !isAnalyzing && (
+                                                <div className="absolute top-4 left-4 right-4">
+                                                    <div className="bg-purple-600 bg-opacity-90 rounded-lg p-3 text-white text-sm">
+                                                        <p className="font-semibold mb-1">📸 Stealth Mode Active</p>
+                                                        <p>Capture authentic posture without alerting them!</p>
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            )}
                                         </>
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center">
                                             <div className="text-center text-gray-400">
                                                 <Camera className="w-16 h-16 mx-auto mb-4 opacity-50" />
                                                 <p className="text-lg font-medium">Camera Inactive</p>
-                                                <p className="text-sm mt-2">Click "Start Analysis" to begin</p>
                                             </div>
                                         </div>
                                     )}
@@ -317,18 +872,31 @@
                                     <div className="mt-4 flex items-start gap-2 text-sm text-gray-600 bg-blue-50 p-3 rounded-lg">
                                         <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                                         <p>
-                                            Your camera feed is processed locally on your device. No images are stored or transmitted.
+                                            {captureMode === 'self' 
+                                                ? 'Your camera feed is processed locally. No images are stored.' 
+                                                : 'Captures help teammates see their real posture. All data stays private within your group.'}
                                         </p>
                                     </div>
                                 )}
                             </div>
 
+                            {/* Results Section */}
                             <div className="bg-white rounded-xl shadow-lg p-6">
-                                <h3 className="text-lg font-semibold text-gray-900 mb-4">Ergonomic Analysis</h3>
+                                <h3 className="text-lg font-semibold text-gray-900 mb-4">Analysis Results</h3>
                                 
                                 {analysis ? (
                                     <div className="space-y-4">
+                                        {/* Score with Stars */}
                                         <div className="bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg p-6 text-center border-2 border-gray-200">
+                                            <div className="flex justify-center gap-1 mb-3">
+                                                {[...Array(3)].map((_, i) => (
+                                                    <Star 
+                                                        key={i} 
+                                                        className={`w-8 h-8 ${i < analysis.stars ? 'text-yellow-500' : 'text-gray-300'}`}
+                                                        filled={i < analysis.stars}
+                                                    />
+                                                ))}
+                                            </div>
                                             <p className="text-sm text-gray-600 mb-2">Ergonomic Score</p>
                                             <p className={`text-6xl font-bold ${getScoreColor(analysis.score)}`}>
                                                 {analysis.score}
@@ -336,9 +904,15 @@
                                             <p className={`text-lg font-semibold mt-2 ${getScoreColor(analysis.score)}`}>
                                                 {getScoreLabel(analysis.score)}
                                             </p>
-                                            <p className="text-xs text-gray-500 mt-2">Analyzed at {analysis.timestamp}</p>
+                                            <p className="text-xs text-gray-500 mt-2">
+                                                Captured by: {analysis.capturedBy} • {analysis.timestamp}
+                                            </p>
+                                            <p className="text-sm font-semibold text-blue-600 mt-2">
+                                                +{analysis.stars * 3} points earned
+                                            </p>
                                         </div>
 
+                                        {/* Issues */}
                                         {analysis.issues.length > 0 && (
                                             <div>
                                                 <div className="flex items-center gap-2 mb-3">
@@ -364,6 +938,7 @@
                                             </div>
                                         )}
 
+                                        {/* Recommendations */}
                                         <div>
                                             <div className="flex items-center gap-2 mb-3">
                                                 <CheckCircle className="w-5 h-5 text-green-600" />
@@ -384,58 +959,42 @@
                                             </div>
                                         </div>
 
-                                        <button
-                                            onClick={analyzePosture}
-                                            className="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors mt-4"
-                                        >
-                                            Re-analyze
-                                        </button>
+                                        <div className="flex gap-3">
+                                            <button
+                                                onClick={analyzePosture}
+                                                className="flex-1 bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+                                            >
+                                                Re-analyze
+                                            </button>
+                                            <button
+                                                onClick={() => {
+                                                    stopCamera();
+                                                    setCurrentView('social');
+                                                }}
+                                                className="flex-1 bg-purple-600 text-white py-3 rounded-lg font-medium hover:bg-purple-700 transition-colors"
+                                            >
+                                                View Groups
+                                            </button>
+                                        </div>
                                     </div>
                                 ) : (
                                     <div className="text-center py-12 text-gray-400">
                                         <AlertCircle className="w-16 h-16 mx-auto mb-4 opacity-50" />
                                         <p className="text-lg font-medium">No Analysis Yet</p>
-                                        <p className="text-sm mt-2">Start your camera and click "Analyze Posture"</p>
+                                        <p className="text-sm mt-2">
+                                            {captureMode === 'self' 
+                                                ? 'Position yourself and click "Analyze"' 
+                                                : 'Frame your teammate and click "Analyze"'}
+                                        </p>
                                     </div>
                                 )}
                             </div>
                         </div>
 
-                        <div className="mt-12 grid md:grid-cols-3 gap-6">
-                            <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-                                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <span className="text-2xl">🎓</span>
-                                </div>
-                                <h3 className="font-semibold text-gray-900 mb-2">For Students</h3>
-                                <p className="text-sm text-gray-600">
-                                    Optimize dorm room and study space setups for long study sessions
-                                </p>
-                            </div>
-                            
-                            <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-                                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <span className="text-2xl">💼</span>
-                                </div>
-                                <h3 className="font-semibold text-gray-900 mb-2">For Offices</h3>
-                                <p className="text-sm text-gray-600">
-                                    Reduce workplace injuries and improve employee comfort and productivity
-                                </p>
-                            </div>
-                            
-                            <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-                                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                    <span className="text-2xl">🏠</span>
-                                </div>
-                                <h3 className="font-semibold text-gray-900 mb-2">For Remote Workers</h3>
-                                <p className="text-sm text-gray-600">
-                                    Turn any space into an ergonomic home office with instant feedback
-                                </p>
-                            </div>
-                        </div>
-
-                        <div className="mt-12 text-center text-sm text-gray-500">
+                        {/* Footer Info */}
+                        <div className="mt-8 text-center text-sm text-gray-500">
                             <p>Based on OSHA, ISO 9241-5, and ANSI/HFES 100 ergonomic standards</p>
-                            <p className="mt-2">All processing happens locally. No data is collected or transmitted.</p>
+                            <p className="mt-2">All processing happens locally. Images are never stored or shared without permission.</p>
                         </div>
                     </div>
                 </div>
